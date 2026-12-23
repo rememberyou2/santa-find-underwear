@@ -22,4 +22,5 @@
 
 - 插圖為這個遊戲重新繪製。
 - 聖誕老公公的聲音由開源語音模型 [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M)（Apache 2.0）產生。
+- 背景音樂是傳統聖誕歌〈Jingle Bells〉、〈We Wish You a Merry Christmas〉、〈Silent Night〉的旋律，自行編成音樂盒版本，由程式即時演奏。
 - 字型：[Huninn 粉圓](https://fonts.google.com/specimen/Huninn)。
