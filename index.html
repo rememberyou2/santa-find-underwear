@@ -135,7 +135,7 @@ dialog::backdrop{background:#5c2c06aa}dialog h2{margin:0 0 6px;font-size:28px;fo
  <dt>設計內褲</dt><dd>沒有標準答案。可以延伸成畫紙活動，辦一場班級內褲展。</dd>
  <dt>全班一起玩</dt><dd>投影到大螢幕，請孩子輪流上來點。每題答對後才會出現「下一題」，可以停下來討論。答錯不扣分，會提示再試。</dd>
  <dt>背景音樂</dt><dd>按音符按鈕可以開關，大小聲在「語音設定」調整。聖誕老公公說話時，音樂會自動變小聲。</dd>
- <dt>沒有聲音時</dt><dd>請確認喇叭已開，也看看喇叭按鈕有沒有打叉，並到首頁的「語音設定」試聽。聖誕老公公的聲音已經放在遊戲裡，沒有網路也能播。</dd></dl>
+ <dt>沒有聲音時</dt><dd>請確認喇叭已開，也看看喇叭按鈕有沒有打叉，iPhone 和 iPad 要關掉靜音模式，並到首頁的「語音設定」試聽。聖誕老公公的聲音已經放在遊戲裡，沒有網路也能播。</dd></dl>
  <button class="btn" id="cls">知道了</button></dialog>
 <script>
 {
@@ -290,9 +290,11 @@ const village=on=>`<svg viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid sli
 
 const fit=()=>{const p=$('page'),s=$('stage');if(!p)return;const w=Math.min(s.clientWidth-32,(s.clientHeight-16)*1.6);p.style.width=w+'px';p.style.height=w/1.6+'px'};
 const RO=new ResizeObserver(()=>fit());RO.observe($('stage'));
+// 不用和背景相近的顏色，免得看不出來（例如綠樹上不放綠內褲）
+const AV={1:'y',2:'g',3:'b',4:'b',5:'b',6:'b',9:'r',12:'r',13:'g'};
 let prev=[];
 const scene=()=>{const n=[4,5,6][rd],all=SP.map((_,i)=>i),t=[...mix(all.filter(i=>!prev.includes(i))),...mix(prev)].slice(0,n),on={},got=new Set();prev=t;
- t.forEach(i=>on[i]={c:CK[R(4)],p:PK[1+R(3)]});
+ t.forEach(i=>{const k=CK.filter(c=>!(AV[i]||'').includes(c));on[i]={c:k[R(k.length)],p:PK[1+R(3)]}});
  say(`${rd?'內褲又飛走了！':ho()+'風把我的內褲吹到村子裡了。'}請找出${NUM[n]||'六'}件內褲。`);
  $('stage').innerHTML=`<div class="page" id="page">${village(on)}</div>`;fit();
  $('foot').innerHTML=t.map(()=>`<img class="got" src="${A.star}" alt="">`).join('')+'<button class="btn w" id="tip">提示</button>';
