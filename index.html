@@ -2,6 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><title>幫聖誕老公公找內褲</title>
 <meta name="description" content="給幼兒園大班孩子玩的聖誕小遊戲：在雪夜村莊大圖裡找出躲起來的內褲、聽線索、排規律、設計內褲，有中文語音。">
 <meta name="claude:search" content="給幼兒園大班孩子玩的聖誕小遊戲。孩子在手繪的雪夜村莊大圖裡點出躲起來的內褲，還能聽線索挑內褲、排規律、設計內褲，有聖誕老公公的中文錄音唸題目。紅色與米白色的聖誕插圖。類似找找看、大圖搜尋、規律推理遊戲。">
+<meta name="author" content="河濱國小 張菀庭 老師">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <style>
@@ -102,7 +103,7 @@ dialog{border:5px solid var(--ink);border-radius:24px;background:var(--cream);co
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.seg button{min-height:52px;border:4px solid var(--ink);border-radius:16px;background:#fff;font-size:20px}.seg [aria-pressed=true]{background:var(--yel)}
 .end{display:flex;gap:12px;flex-wrap:wrap}
 dialog::backdrop{background:#5c2c06aa}dialog h2{margin:0 0 6px;font-size:28px;font-weight:400}dialog dt{font-size:20px;color:#b01c48;margin-top:12px}dialog dd{margin:0}dialog .btn{margin-top:18px}
-.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}.page>.snow{z-index:1}.page>.ring,.page>.miss{z-index:2}#game{position:relative;isolation:isolate}#vdlg{max-height:calc(100% - 24px);overflow:auto}#vdlg p{margin-top:12px}
+.by{margin:16px 0 0;font-size:18px;text-align:center}.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}.page>.snow{z-index:1}.page>.ring,.page>.miss{z-index:2}#game{position:relative;isolation:isolate}#vdlg{max-height:calc(100% - 24px);overflow:auto}#vdlg p{margin-top:12px}
 @media(max-width:560px){.bar{gap:8px;padding-inline:10px}.bar .stars{gap:3px}.stars img{width:clamp(22px,7vw,46px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fall{display:none}}
 </style></head><body>
@@ -111,6 +112,7 @@ dialog::backdrop{background:#5c2c06aa}dialog h2{margin:0 0 6px;font-size:28px;fo
  <div class="hero" id="hero"></div>
  <div class="cards" id="cards"></div>
  <div class="tools"><button class="btn w" id="tea">給老師</button><button class="btn w" id="vset">語音設定</button><button class="btn w rnd mu" aria-label="開關背景音樂"></button><button class="btn w rnd vo" aria-label="開關聲音"></button></div>
+ <p class="by">作者：河濱國小 張菀庭 老師</p>
 </main>
 <main id="game" hidden>
  <div class="bar"><button class="btn w rnd" id="back" aria-label="回首頁"><svg viewBox="0 0 30 30" fill="none" stroke="#5c2c06" stroke-width="4" stroke-linejoin="round"><path d="M3 15 15 4l12 11M7 13v13h16V13"/></svg></button><div class="stars" id="stars"></div><button class="btn w rnd mu" aria-label="開關背景音樂"></button><button class="btn w rnd vo" aria-label="開關聲音"></button></div>

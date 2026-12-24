@@ -1,5 +1,7 @@
 # 幫聖誕老公公找內褲
 
+作者：河濱國小 張菀庭 老師
+
 給幼兒園大班孩子玩的聖誕小遊戲，有聖誕老公公的中文語音。
 
 **直接玩：https://rememberyou2.github.io/santa-find-underwear/**
