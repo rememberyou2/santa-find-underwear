@@ -72,9 +72,10 @@ h1{margin:0;color:var(--cream);font-size:clamp(32px,6vw,54px);line-height:1.1;te
 .spot::before{content:"";position:absolute;left:12%;right:12%;bottom:3%;height:14%;background:var(--sand);border-radius:50%}
 .spot>*{position:absolute;left:50%;transition:transform .45s cubic-bezier(.3,1.5,.6,1)}
 .spot .ob{bottom:8%;height:76%;width:78%;object-fit:contain;object-position:bottom;transform:translateX(-50%)}
-.spot .in{width:46%;max-width:130px;top:36%;transform:translate(var(--x),var(--y)) rotate(var(--r))}
+.spot .in{width:var(--w,40%);top:0;transform:translate(calc(-50% + var(--x,0px)),var(--y,0px)) rotate(var(--r))}
+.spot:not(.open) .in{transition:none}
 .spot.open .ob{transform:translate(-50%,24%) scale(.5)}
-.spot.open .in{transform:translate(-50%,-42%) scale(1.15);z-index:2}
+.spot.open .in{transform:translate(-50%,var(--o,0px)) scale(1.3);z-index:2}
 .spot.none .in{opacity:0}.spot.none.open .in{opacity:1}
 @media(max-aspect-ratio:1/1){.hunt.n8{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}.hunt.n6{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}}
 @media(min-aspect-ratio:1/1){.hunt.n6{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -103,7 +104,10 @@ dialog{border:5px solid var(--ink);border-radius:24px;background:var(--cream);co
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.seg button{min-height:52px;border:4px solid var(--ink);border-radius:16px;background:#fff;font-size:20px}.seg [aria-pressed=true]{background:var(--yel)}
 .end{display:flex;gap:12px;flex-wrap:wrap}
 dialog::backdrop{background:#5c2c06aa}dialog h2{margin:0 0 6px;font-size:28px;font-weight:400}dialog dt{font-size:20px;color:#b01c48;margin-top:12px}dialog dd{margin:0}dialog .btn{margin-top:18px}
-.by{margin:16px 0 0;font-size:18px;text-align:center}.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}.page>.snow{z-index:1}.page>.ring,.page>.miss{z-index:2}#game{position:relative;isolation:isolate}#vdlg{max-height:calc(100% - 24px);overflow:auto}#vdlg p{margin-top:12px}
+@media(max-width:560px){.design .opts{max-width:min(100%,(100vh - 400px)/2);margin-inline:auto}.design .opts+.opts{margin-top:14px}}
+@media(max-height:519px) and (min-aspect-ratio:11/10){#game,#game.bk{min-height:0;grid-template:auto minmax(0,1fr) auto/minmax(200px,30%) minmax(0,1fr)}#game .bar{grid-column:1/-1;padding-block:4px 6px}#game .bar .btn{min-height:44px;height:44px}#game #stage,#game.bk #stage{grid-area:2/2/4/3;padding:6px 14px 6px 0}#game .ask,#game.bk .ask{grid-area:2/1;flex-direction:row;flex-wrap:wrap;align-content:center;padding:6px 10px;gap:8px}#game .ask>img{height:46px;order:1}#game .ask .btn{order:2;min-height:46px;height:46px}#game .say,#game.bk .say{font-size:17px;padding:6px 12px;width:100%}#game #foot,#game.bk #foot{grid-area:3/1;min-height:56px;padding:2px 10px 10px;gap:6px}#foot .cnt{width:36px}#foot .got{width:30px}#foot .btn{min-height:44px;padding:4px 16px;font-size:20px}.sw{width:34px;height:34px}.peg svg{max-height:26vh}.pick button{width:min(30%,120px);padding:8px}.gap{width:min(100%,90px)}.opts{grid-template-columns:repeat(4,minmax(0,64px));gap:10px}.opts+.opts{margin-top:14px}}
+.by{margin:16px 0 0;font-size:18px;text-align:center}
+.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}.page>.snow{z-index:1}.page>.ring,.page>.miss{z-index:2}#game{position:relative;isolation:isolate}#vdlg{max-height:calc(100% - 24px);overflow:auto}#vdlg p{margin-top:12px}
 @media(max-width:560px){.bar{gap:8px;padding-inline:10px}.bar .stars{gap:3px}.stars img{width:clamp(22px,7vw,46px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fall{display:none}}
 </style></head><body>
@@ -234,7 +238,7 @@ requestAnimationFrame(fall);
 /* 流程 */
 const G={scene:{n:'雪夜村莊',len:3},hunt:{n:'找一找',len:3},clue:{n:'聽線索',len:4},seq:{n:'排規律',len:4},design:{n:'設計內褲',len:0}};
 let done={},my={c:'g',p:'t'},cur='',rd=0,lock=false;
-const home=()=>{cur='';snowTo($('home'));hush();$('game').hidden=true;$('home').hidden=false;
+const home=()=>{cur='';snowTo($('home'));hush();$('game').hidden=true;$('home').hidden=false;$('game').querySelectorAll('.fall').forEach(e=>e.remove());
  const pics={scene:`<span class="th">${village({2:{c:'r',p:'d'}})}</span>`,hunt:`<img src="${A.tree}" alt="">${und({c:'r',p:'d'})}`,clue:und({c:'g',p:'s'}),seq:['r','y','r'].map(c=>`<span style="width:30%">${und({c,p:'p'})}</span>`).join(''),design:und({c:'b',p:'t'})};
  $('cards').innerHTML=Object.keys(G).map(k=>`<button class="card" id="go-${k}"><span class="pic">${pics[k]}</span>${G[k].n}${done[k]?`<img class="ok" src="${A.star}" alt="完成">`:''}</button>`).join('');
  for(const k in G)$('go-'+k).onclick=()=>start(k)};
@@ -303,12 +307,23 @@ const scene=()=>{const n=[4,5,6][rd],all=SP.map((_,i)=>i),t=[...mix(all.filter(i
 
 /* 一：找一找 */
 const OB=[['tree','聖誕樹'],['gift','點點禮物'],['gift2','格子禮物'],['snow','雪人'],['deer','麋鹿'],['bell','鈴鐺'],['sock','聖誕襪'],['hat','聖誕帽'],['tree','聖誕樹'],['ball','吊飾']];
+// 量出每個物品的形狀，讓內褲躲在後面、只露出指定的比例（see）
+const MK={},UP=new Path2D(U);let huntFit=null;
+const mask=async k=>{const m=new Image();m.src=A[k];await m.decode();const q=m.naturalWidth/m.naturalHeight,c=document.createElement('canvas');c.height=120;c.width=Math.round(120*q);const x=c.getContext('2d',{willReadFrequently:true});MK[k]={q,w:c.width};x.drawImage(m,0,0,c.width,120);const d=x.getImageData(0,0,c.width,120).data,g=[];
+ for(let X=6;X<114;X+=6)for(let Y=6;Y<86;Y+=6)if(x.isPointInPath(UP,X,Y))g.push([(X-60)/116,(Y-46)/116]);Object.assign(MK[k],{d,g,at:{}})};
+const away=(k,s,see)=>{const m=MK[k],w=.62*Math.sqrt(m.q);if(!m.d)return s?m.q*.5:.5;return m.at[s+'/'+see]??=(()=>{const a=[0,-18,18][s]*Math.PI/180,C=Math.cos(a),D=Math.sin(a);
+ for(let t=0;t<1.6;t+=.01){const ox=[0,-t,t][s],oy=s?0:-t;let n=0;for(const[x,y]of m.g){const u=Math.floor((ox+(x*C-y*D)*w+m.q/2)*120),v=Math.floor((oy+(x*D+y*C)*w+.5)*120);if(u<0||v<0||u>=m.w||v>=120||m.d[(v*m.w+u)*4+3]<60)n++}if(n/m.g.length>=see)return t}return 1})()};
+const tuck=(b,k,s,see)=>{const W=b.clientWidth,H=b.clientHeight,q=(MK[k]??={q:1}).q,h=Math.min(H*.76,W*.78/q),w=.62*Math.sqrt(q)*h,t=away(k,s,see)*h,p=(n,v)=>b.style.setProperty(n,v.toFixed(1)+'px');
+ p('--w',w);p('--x',[0,-t,t][s]);p('--y',H*.92-h/2-(s?0:t)-w*.38);p('--o',H*.36-w*.38)};
+new ResizeObserver(()=>{if(cur=='hunt')huntFit?.()}).observe($('stage'));
+Promise.all([...new Set(OB.map(o=>o[0]))].map(k=>mask(k).catch(()=>{}))).then(()=>{if(cur=='hunt')huntFit?.()});
 const hunt=()=>{const n=[3,4,5][rd],m=[6,8,8][rd];let got=0;const us=[];
  const obs=mix(OB.slice(0,8)).slice(0,m),hid=mix(obs.map((_,i)=>i)).slice(0,n);
  say(`我有${NUM[n]}件內褲躲起來了。看看誰的後面露出一點點，把它點開！`);
- const tuck=rd==2?.7:1,side=[[-50,-62,0],[-108,-20,-18],[8,-20,18]];
- $('stage').innerHTML=`<div class="hunt n${m}">${obs.map((o,i)=>{const h=hid.includes(i);let s=side[R(3)];if(o[0]=='tree')s=side[1+R(2)];const u=us[i]={c:CK[R(4)],p:PK[R(4)]};
-  return`<button class="spot${h?'':' none'}" aria-label="${o[1]}" style="--x:${s[0]==-50?-50:-50+(s[0]+50)*tuck}%;--y:${s[1]*(s[0]==-50?1.25:1)}%;--r:${s[2]}deg"><span class="in">${h?und(u):`<img src="${A.star}" alt="">`}</span><img class="ob" src="${A[o[0]]}" alt=""></button>`}).join('')}</div>`;
+ const see=[.55,.45,.36][rd],sd=[];
+ $('stage').innerHTML=`<div class="hunt n${m}">${obs.map((o,i)=>{const h=hid.includes(i);const s=sd[i]=o[0]=='tree'?1+R(2):R(3);const u=us[i]={c:CK[R(4)],p:PK[R(4)]};
+  return`<button class="spot${h?'':' none'}" aria-label="${o[1]}" style="--r:${[0,-18,18][s]}deg"><span class="in">${h?und(u):`<img src="${A.star}" alt="">`}</span><img class="ob" src="${A[o[0]]}" alt=""></button>`}).join('')}</div>`;
+ huntFit=()=>$('stage').querySelectorAll('.spot').forEach((b,i)=>tuck(b,obs[i][0],sd[i],see));huntFit();
  const fd=[],f=()=>$('foot').innerHTML=[...Array(n)].map((_,i)=>`<span class="cnt${i<got?'':' off'}">${und(fd[i]||{c:'r',p:'d'})}</span>`).join('');f();
  [...$('stage').querySelectorAll('.spot')].forEach((b,i)=>b.onclick=()=>{if(lock||b.classList.contains('open'))return;b.classList.add('open');
   if(hid.includes(i)){fd[got++]=us[i];f();if(got==n)pass(`找到了！一共有${NUM[n]}件內褲。`);else{tone(660);say(`躲在${obs[i][1]}後面！找到${NUM[got]}件了。`,1)}}
